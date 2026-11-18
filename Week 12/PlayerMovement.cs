@@ -4,60 +4,71 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed;
-    private float speedX = 0f; //putting the f after the 0 typecasts it as float, otherwise it is an int and will not work with the rigidbody, see tranform position note below:
+    private float speedX = 0f;
     private float speedY = 0f;
-    public Rigidbody2D rb; //need to declare the specific component to modify or play with that component, since this modifies mvmnt, need access to the rigidboy of the game object
-// Start is called once before the first execution of Update after the MonoBehaviour is created
-    // public SpriteRenderer spriteRenderer;
+    public Rigidbody2D rb;
+    public SpriteRenderer spriteRenderer;
+    public Transform weaponPivot;
+    public Knockback knockback;
 
     public Sprite beartop;
     public Sprite beardown;
     public Sprite bearleft;
     public Sprite bearright;
 
-void Start(){
-
-}
-// Update is called once per frame
-void Update(){
+    void Update()
+    {
         Movement();
-}
+    }
 
-void Movement(){
-    // Horizontal Movement
-        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed){
+    void Movement()
+    {
+        // Horizontal Movement
+        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+        {
             speedX = -moveSpeed;
-            spriteRenderer.sprite = bearleft;
-        //     //transform.localScale = new Vector3(-0.3f, 0.3f, 0.3f); //this is a way to flip the sprite without needing to make a new sprite for the left direction, but it can cause issues with colliders, scale, and animations
-        //     ////transform local scale normally takes double parameters, but since this is a 2D game, the z axis is not needed, so it can be set to 0.3f or any other value that works for the game. The f after the 0.3 typecasts it as float, otherwise it is a double and will not work with the rigidbody
-        }   
-        else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed){
-            speedX = moveSpeed;
-            spriteRenderer.sprite = bearright;
+            Face(bearleft, 90f);
         }
-
-        else{
+        else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+        {
+            speedX = moveSpeed;
+            Face(bearright, 270f);
+        }
+        else
+        {
             speedX = 0;
         }
 
         // Vertical Movement
-        if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed){
+        if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
+        {
             speedY = moveSpeed;
-            spriteRenderer.sprite = beartop;
+            Face(beartop, 0f);
         }
-
         else if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
         {
             speedY = -moveSpeed;
-            spriteRenderer.sprite = beardown;
+            Face(beardown, 180f);
         }
-
-        else{
+        else
+        {
             speedY = 0;
         }
-        rb.linearVelocity = new Vector2(speedX, speedY);
+
+        // don't overwrite the knockback push while it's happening
+        if (knockback == null || !knockback.isKnockedBack)
+        {
+            rb.linearVelocity = new Vector2(speedX, speedY);
+        }
+    }
+
+    void Face(Sprite sprite, float angle)
+    {
+        spriteRenderer.sprite = sprite;
+
+        if (weaponPivot != null)
+        {
+            weaponPivot.localRotation = Quaternion.Euler(0f, 0f, angle);
+        }
     }
 }
-
-
-

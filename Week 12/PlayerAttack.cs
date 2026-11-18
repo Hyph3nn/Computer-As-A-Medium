@@ -21,7 +21,7 @@ public class PlayerAttack : MonoBehaviour
     public bool Attack()
 
     {
-        if (Keyboard.current.fKey.wasPressedThisFrame){
+        if (Keyboard.current.fKey.isPressed){
             animator.SetBool("attack", true);
             IsAttacking = true;
         }
@@ -33,4 +33,3 @@ public class PlayerAttack : MonoBehaviour
         return IsAttacking;
     }
 }
-

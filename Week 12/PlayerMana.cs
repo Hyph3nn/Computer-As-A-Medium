@@ -26,14 +26,14 @@ public class PlayerMana : MonoBehaviour
         decreaseMana();
 
         regenMana();
-        
+
     }
 
     void decreaseMana()
     {
-        if (PlayerAttack.IsAttacking || JumpAttack.IsAttacking)
+        if (PlayerAttack.IsAttacking)
         {
-            currentMana -= decreaseAmnt; 
+            currentMana -= decreaseAmnt;
         }
         if (currentMana < minMana)
         {
@@ -43,7 +43,7 @@ public class PlayerMana : MonoBehaviour
 
     void regenMana()
     {
-        if (PlayerAttack.IsAttacking || JumpAttack.IsAttacking)
+        if (PlayerAttack.IsAttacking)
         {
             timeElapsed = 0.0f; // Reset cooldown if attacking
             return;
@@ -66,4 +66,3 @@ public class PlayerMana : MonoBehaviour
         }
     }
 }
-

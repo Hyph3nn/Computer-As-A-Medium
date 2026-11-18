@@ -1,5 +1,4 @@
 using UnityEngine;
-using Unity.VisualScripting;
 using System.Collections;
 
 public class GameManager : MonoBehaviour
@@ -10,37 +9,21 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverUI;
     public GameObject tryHaderUI;
     private bool isGameOver = false;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
     void Update()
     {
         DamagedPlayer();
-
         GameEnd();
     }
 
     private void DamagedPlayer()
     {
-    if (playerHealth.healthText.text == "Health: 90")
-    {
-        gameUI.SetActive(true);
-    }
-    else if (playerHealth.healthText.text == "Health: 100")
-        {
-            gameUI.SetActive(false);
-        }
+        if (isGameOver) return;
 
-    if (playerHealth.healthText.text == "Health: 0")
-        {
-            GameEnd();
-        }
+        // show gameUI whenever the player is below full health
+        gameUI.SetActive(playerHealth.health < 100);
     }
+
     void GameEnd()
     {
         if (playerHealth.health <= 0 && isGameOver == false)
@@ -60,5 +43,4 @@ public class GameManager : MonoBehaviour
         tryHaderUI.SetActive(false);
         gameOverUI.SetActive(true);
     }
-
 }
